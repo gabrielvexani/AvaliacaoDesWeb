@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Controle de Estoque</title>
+
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <div class="logo-icon">E</div>
+            <div>
+                <h2>StockControl</h2>
+                <p>Gestão de estoque</p>
+            </div>
+        </div>
+
+        <div class="header-info">
+            <span class="status"></span>
+            Sistema de controle
+        </div>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <div>
+                <p class="subtitle">PAINEL ADMINISTRATIVO</p>
+                <h1>Controle de movimentações</h1>
+                <p class="description">
+                    Gerencie as entradas e saídas dos produtos do estoque.
+                </p>
+            </div>
+        </section>
+
+        <section class="cards">
+
+            <div class="card">
+                <p>Total de movimentações</p>
+                <h2 id="totalMovimentacoes">0</h2>
+                <span>Registros cadastrados</span>
+            </div>
+
+            <div class="card">
+                <p>Entradas</p>
+                <h2 id="totalEntradas">0</h2>
+                <span>Movimentações de entrada</span>
+            </div>
+
+            <div class="card">
+                <p>Saídas</p>
+                <h2 id="totalSaidas">0</h2>
+                <span>Movimentações de saída</span>
+            </div>
+
+        </section>
+
+        <section class="content">
+            <div class="form-section">
+                <div class="section-title">
+                    <div>
+                        <h2 id="tituloFormulario">Nova movimentação</h2>
+                        <p>Preencha os dados abaixo</p>
+                    </div>
+                </div>
+
+                <form id="formMovimentacao">
+
+                    <div class="campo">
+                        <label for="produto">Nome do produto</label>
+                        <input
+                            type="text"
+                            id="produto"
+                            placeholder="Ex: Teclado"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="tipo">Tipo de movimentação</label>
+                        <select id="tipo" required>
+                            <option value="">Selecione</option>
+                            <option value="E">Entrada</option>
+                            <option value="S">Saída</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="quantidade">Quantidade</label>
+                        <input
+                            type="number"
+                            id="quantidade"
+                            min="1"
+                            placeholder="Ex: 10"
+                            required
+                        >
+                    </div>
+                    <div class="campo">
+                        <label for="responsavel">Responsável</label>
+                        <input
+                            type="text"
+                            id="responsavel"
+                            placeholder="Nome do responsável"
+                            required
+                        >
+                    </div>
+                    <button type="submit" id="botaoSalvar">
+                        Cadastrar movimentação
+                    </button>
+                    <button type="button" id="botaoCancelar" class="cancelar">
+                        Cancelar edição
+                    </button>
+                    <p id="mensagem"></p>
+                </form>
+            </div>
+            <div class="table-section">
+                <div class="section-title">
+                    <div>
+                        <h2>Movimentações registradas</h2>
+                        <p>Histórico de entradas e saídas</p>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Produto</th>
+                                <th>Tipo</th>
+                                <th>Quantidade</th>
+                                <th>Responsável</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaMovimentacoes">
+                        </tbody>
+                    </table>
+                </div>
+                <p id="semMovimentacoes">
+                    Nenhuma movimentação cadastrada.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>StockControl - Sistema de controle de estoque</p>
+    </footer>
+
+    <script src="scripts/index.js"></script>
+
+</body>
+</html>
